@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit transaksi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="nav"><a href="{{ url_for('transaksi') }}">Kembali</a></div>
+        <div class="card" style="max-width:680px">
+            <h2>Edit Data Transaksi</h2>
+            <form method="post" action="">
+                <label>ID transaksi</label>
+                <input type="text" name="id_transaksi_zhavira" value="{{transaksi.id_transaksi_zhavira}}" required>
+                <label>Id Rawat</label>
+                <input type="text" name="id_rawat_zhavira" value="{{ transaksi.id_rawat_zhavira }}" required>
+                <label>Id Pasien</label>
+                <input type="text" name="id_pasien_zhavira" value="{{ transaksi.id_pasien_zhavira }}" required>
+                <label>Nama Pasien</label>
+                <input type="text" name="nama_pasien_zhavira" value="{{ transaksi.nama_pasien_zhavira }}" required>
+                <label>Id Kamar</label>
+                <input type="text" name="id_kamar_zhavira" value="{{ transaksi.id_kamar_zhavira }}" required>
+                <label>Harga</label>
+                <input type="number" name="harga_zhavira" value="{{ transaksi.harga_zhavira }}" required>
+                <label>Tanggal Masuk</label>
+                <input type="date" name="tgl_masuk_zhavira" value="{{ transaksi.tgl_masuk_zhavira }}" required>
+                <label>Tanggal Keluar</label>
+                <input type="date" name="tgl_keluar_zhavira" value="{{ transaksi.tgl_keluar_zhavira }}" required>
+                <label>Total Biaya</label>
+                <input type="number" name="total_biaya_zhavira" value="{{ transaksi.total_biaya_zhavira }}" required>
+                <select id="status_pembayaran_zhavira" name="status_pembayaran_zhavira" required>
+                    <option value="Terbayar" {% if transaksi.status_pembayaran_zhavira=='Terbayar' %}selected{% endif %}>Terbayar</option>
+                    <option value="Belum Terbayar" {% if transaksi.status_pembayaran_zhavira=='Belum Terbayar' %}selected{% endif %}>Belum Terbayar</option>
+                </select>
+                <label>Tanggal</label>
+                <input type="date" name="tgl_zhavira" value="{{ transaksi.tgl_zhavira }}" required>
+                <div style="margin-top:12px"><button type="submit">Update</button></div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

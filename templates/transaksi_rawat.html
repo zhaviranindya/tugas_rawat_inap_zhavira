@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Transaksi Rawat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="{{ url_for('dashboard') }}">🏡Home</a>
+            <a href="{{ url_for('tambahtransaksi') }}">➕📑Tambah Data</a>
+            <a href="{{ url_for('pasien') }}">👨‍👩‍👧‍👦Pasien</a>
+        </div>
+        <div class="card">
+            <h2>Data Transaksi</h2>
+            <div class="button">
+                <button><a href="/cetak_transaksi" target="_blank">Cetak PDF</a></button>
+            </div>
+
+            <table class="table">
+                <tr>
+                    <th>ID Transaksi</th>
+                    <th>ID Rawat</th>
+                    <th>ID Pasien</th>
+                    <th>Nama Pasien</th>
+                    <th>ID Kamar</th>
+                    <th>Harga</th>
+                    <th>Tgl Masuk</th>
+                    <th>Tgl Keluar</th>
+                    <th>Total Biaya</th>
+                    <th>Status Pembayaran</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                </tr>
+                {% for t in transaksi %}
+                <tr>
+                    <td>{{ t.id_transaksi_zhavira }}</td>
+                    <td>{{ t.id_rawat_zhavira }}</td>
+                    <td>{{ t.id_pasien_zhavira }}</td>
+                    <td>{{ t.nama_pasien_zhavira }}</td>
+                    <td>{{ t.id_kamar_zhavira }}</td>
+                    <td>{{ t.harga_zhavira }}</td>
+                    <td>{{ t.tgl_masuk_zhavira }}</td>
+                    <td>{{ t.tgl_keluar_zhavira }}</td>
+                    <td>{{ t.total_biaya_zhavira }}</td>
+                    <td>{{ t.status_pembayaran_zhavira }}</td>
+                    <td>{{ t.tgl_zhavira }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('edit_transaksi', id_transaksi_zhavira=t.id_transaksi_zhavira) }}">Edit</a>
+                        <a href="{{ url_for('hapus_transaksi', id_transaksi_zhavira=t.id_transaksi_zhavira) }}"
+                            onclick="return confirm('Hapus Data?')">Hapus</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

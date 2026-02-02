@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="{{ url_for('dashboard') }}">🏡Home</a>
+      <a href="{{ url_for('transaksi') }}">📝Transaksi</a>
+      <a href="{{ url_for('pasien') }}">👨‍👩‍👧‍👦Pasien</a>
+      <a href="{{ url_for('login_rawat') }}">🚫Logout</a>
+    </div>
+
+    <div class="card">
+      <h1>Selamat datang di Dashboard</h1>
+      <p class="small-muted">Gunakan menu di atas untuk mengelola transaksi dan pasien.</p>
+    </div>
+  </div>
+</body>
+
+</html>
